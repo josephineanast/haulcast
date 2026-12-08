@@ -218,8 +218,10 @@ export default function ForecastScrubber({
       <Box
         sx={{
           display: "flex",
+          flexWrap: { xs: "wrap", sm: "nowrap" },
           alignItems: "center",
-          gap: 1.5,
+          columnGap: 1.5,
+          rowGap: 1,
           pb: 0.75,
         }}
       >
@@ -245,7 +247,7 @@ export default function ForecastScrubber({
           {scale.label}
           {scale.unit ? ` (${scale.unit})` : ""}
         </Typography>
-        <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={{ flex: { xs: "1 1 100%", sm: 1 }, minWidth: 0, px: { xs: 0.5, sm: 0 } }}>
           {heatmapStatus === "error" ? (
             <Typography variant="caption" color="error">
               Weather layer is unavailable right now.

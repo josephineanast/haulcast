@@ -459,7 +459,6 @@ export default function TripMap({
         <Popup
           longitude={active.lon}
           latitude={active.lat}
-          anchor="bottom"
           offset={12}
           closeButton={false}
           onClose={() => onCheckpoint(null)}

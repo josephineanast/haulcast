@@ -1,5 +1,5 @@
 import type { CheckpointInterval, Place, TripRequest } from "../api/types";
-import { fromDateTimeInputValue } from "./format";
+import { fromDateTimeInputValue, nextWholeHour, toDateTimeInputValue } from "./format";
 
 export const MAX_LOAD_LB = 120_000;
 export const MAX_DAYS_AHEAD = 14;
@@ -16,6 +16,17 @@ export interface TripDraft {
 }
 
 export type DraftErrors = Partial<Record<"origin" | "destination" | "departure" | "load", string>>;
+
+export function newDraft(now = new Date()): TripDraft {
+  return {
+    origin: null,
+    destination: null,
+    departure: toDateTimeInputValue(nextWholeHour(now)),
+    load: "30,000",
+    interval: 25,
+    hoursOfService: true,
+  };
+}
 
 function milesBetween(a: Place, b: Place): number {
   const toRadians = Math.PI / 180;

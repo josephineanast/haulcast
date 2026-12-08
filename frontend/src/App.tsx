@@ -15,7 +15,7 @@ import RouteList from "./components/RouteList";
 import TripForm from "./components/TripForm";
 import type { MapPadding } from "./components/TripMap";
 import TripSummary from "./components/TripSummary";
-import { mapServerErrors } from "./lib/tripForm";
+import { mapServerErrors, newDraft, type TripDraft } from "./lib/tripForm";
 import { glass } from "./theme/appleTheme";
 
 const TripMap = lazy(() => import("./components/TripMap"));
@@ -39,6 +39,7 @@ export default function App() {
   const plan = planner.data ?? null;
   const heatmap = useCorridorHeatmap(plan?.trip_id);
 
+  const [draft, setDraft] = useState<TripDraft>(() => newDraft());
   const [editing, setEditing] = useState(true);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [hour, setHour] = useState(0);
@@ -94,7 +95,13 @@ export default function App() {
 
       {plan && !editing && <TripSummary plan={plan} onEdit={() => setEditing(true)} />}
       <Box sx={{ display: plan && !editing ? "none" : "block" }}>
-        <TripForm pending={planner.isPending} serverErrors={serverErrors} onSubmit={submit} />
+        <TripForm
+          draft={draft}
+          onDraftChange={setDraft}
+          pending={planner.isPending}
+          serverErrors={serverErrors}
+          onSubmit={submit}
+        />
       </Box>
 
       {failure && (

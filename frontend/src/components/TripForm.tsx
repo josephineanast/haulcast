@@ -13,14 +13,16 @@ import Switch from "@mui/material/Switch";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Tooltip from "@mui/material/Tooltip";
-import { useState } from "react";
+import { type Dispatch, type SetStateAction, useState } from "react";
 import type { CheckpointInterval, TripRequest } from "../api/types";
-import { localTimeZoneName, nextWholeHour, toDateTimeInputValue } from "../lib/format";
+import { localTimeZoneName, toDateTimeInputValue } from "../lib/format";
 import { type DraftErrors, MAX_DAYS_AHEAD, type TripDraft, validateDraft } from "../lib/tripForm";
 import { GroupedList, IconTile, ListRow } from "./GroupedList";
 import PlaceField from "./PlaceField";
 
 interface TripFormProps {
+  draft: TripDraft;
+  onDraftChange: Dispatch<SetStateAction<TripDraft>>;
   pending: boolean;
   serverErrors: DraftErrors;
   onSubmit: (request: TripRequest) => void;
@@ -48,15 +50,13 @@ function DestinationPin() {
   return <PlaceRoundedIcon sx={{ color: "system.red", fontSize: 22, flexShrink: 0 }} />;
 }
 
-export default function TripForm({ pending, serverErrors, onSubmit }: TripFormProps) {
-  const [draft, setDraft] = useState<TripDraft>(() => ({
-    origin: null,
-    destination: null,
-    departure: toDateTimeInputValue(nextWholeHour()),
-    load: "30,000",
-    interval: 25,
-    hoursOfService: true,
-  }));
+export default function TripForm({
+  draft,
+  onDraftChange: setDraft,
+  pending,
+  serverErrors,
+  onSubmit,
+}: TripFormProps) {
   const [errors, setErrors] = useState<DraftErrors>({});
   const shown = { ...serverErrors, ...errors };
 

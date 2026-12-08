@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toDateTimeInputValue } from "./format";
-import { mapServerErrors, parseLoad, type TripDraft, validateDraft } from "./tripForm";
+import { mapServerErrors, newDraft, parseLoad, type TripDraft, validateDraft } from "./tripForm";
 
 const now = new Date(2026, 11, 7, 9, 0);
 
@@ -15,6 +15,17 @@ function draft(overrides: Partial<TripDraft> = {}): TripDraft {
     ...overrides,
   };
 }
+
+describe("newDraft", () => {
+  it("departs at the next whole hour and needs both places", () => {
+    const fresh = newDraft(new Date(2026, 11, 7, 9, 20));
+    expect(fresh.departure).toBe(toDateTimeInputValue(new Date(2026, 11, 7, 10, 0)));
+    expect(validateDraft(fresh, now).errors).toMatchObject({
+      origin: expect.any(String),
+      destination: expect.any(String),
+    });
+  });
+});
 
 describe("parseLoad", () => {
   it.each([

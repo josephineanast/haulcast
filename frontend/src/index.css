@@ -4,7 +4,7 @@ body,
   height: 100%;
 }
 
-.maplibregl-popup-content {
+.checkpoint-popup .maplibregl-popup-content {
   border-radius: 14px;
   padding: 12px 14px;
   background: var(--popup-bg, rgba(255, 255, 255, 0.86));
@@ -14,12 +14,20 @@ body,
   font-family: inherit;
 }
 
-.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+.checkpoint-popup[class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
   border-top-color: var(--popup-bg, rgba(255, 255, 255, 0.86));
 }
 
-.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+.checkpoint-popup[class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
   border-bottom-color: var(--popup-bg, rgba(255, 255, 255, 0.86));
+}
+
+.checkpoint-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--popup-bg, rgba(255, 255, 255, 0.86));
+}
+
+.checkpoint-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--popup-bg, rgba(255, 255, 255, 0.86));
 }
 
 @media (prefers-color-scheme: dark) {
