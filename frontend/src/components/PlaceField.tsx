@@ -42,6 +42,7 @@ export default function PlaceField({
   autoFocus,
 }: PlaceFieldProps) {
   const [input, setInput] = useState(value?.label ?? "");
+  const [open, setOpen] = useState(false);
   const query = useDebounced(input, 250);
   const typing = value === null || input !== value.label;
   const search = usePlaceSearch(typing ? query : "");
@@ -53,6 +54,7 @@ export default function PlaceField({
   const tooShort = input.trim().length < 2;
   const settling = input.trim() !== query.trim() || search.isFetching;
   const options = typing ? (tooShort ? [] : (search.data ?? [])) : value ? [value] : [];
+  const showSuggestions = open && typing && !tooShort;
 
   return (
     <Box>
@@ -60,18 +62,28 @@ export default function PlaceField({
         value={value}
         inputValue={input}
         options={options}
+        open={showSuggestions}
         filterOptions={(items) => items}
         getOptionLabel={(option) => option.label}
         isOptionEqualToValue={(option, selected) =>
           option.lat === selected.lat && option.lon === selected.lon
         }
+        onOpen={() => setOpen(true)}
+        onClose={(_, reason) => {
+          if (reason !== "toggleInput") setOpen(false);
+        }}
         onInputChange={(_, next, reason) => {
           if (reason === "reset") return;
           setInput(next);
-          if (reason === "clear") onChange(null);
+          if (reason === "input") setOpen(next.trim().length >= 2);
+          if (reason === "clear") {
+            setOpen(false);
+            onChange(null);
+          }
         }}
         onChange={(_, place) => onChange(place)}
         onBlur={() => {
+          setOpen(false);
           if (value && input !== value.label) setInput(value.label);
         }}
         loading={typing && !tooShort && settling && options.length === 0}
