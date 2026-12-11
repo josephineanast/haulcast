@@ -7,7 +7,7 @@ from rest_framework.views import APIView
 
 from .presenters import present_heatmap, present_trip
 from .serializers import PlaceQuerySerializer, TripRequestSerializer
-from .services.geocoding import PhotonGeocoder
+from .services.geocoding import Geocoder
 from .services.http import UpstreamError
 from .services.routing import NoRouteFound
 from .trip_planner import TripNotFound, TripPlanner
@@ -30,7 +30,7 @@ class HealthView(APIView):
 
 
 class PlaceSearchView(APIView):
-    geocoder_class = PhotonGeocoder
+    geocoder_class = Geocoder
 
     def get(self, request):
         query = PlaceQuerySerializer(data=request.query_params)

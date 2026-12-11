@@ -4,7 +4,7 @@ Weather-aware truck routing. Enter a start, a destination, a departure time and 
 
 - **Backend:** Django 6 + Django REST Framework, NumPy
 - **Frontend:** React 19, TypeScript, MUI, MapLibre GL (via react-map-gl), TanStack Query
-- **Data:** Valhalla (truck routing), OSRM (fallback outlines), Open-Meteo (hourly forecast), Photon (place search), OpenFreeMap (map tiles). None of them need an API key.
+- **Data:** Valhalla (truck routing), OSRM (fallback outlines), Open-Meteo (hourly forecast, and place search when Photon is down), Photon (place search), OpenFreeMap (map tiles). None of them need an API key.
 
 ## Running locally
 

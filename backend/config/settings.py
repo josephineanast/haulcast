@@ -75,6 +75,9 @@ UPSTREAM_USER_AGENT = (
 VALHALLA_URL = os.environ.get("VALHALLA_URL") or "https://valhalla1.openstreetmap.de/route"
 OSRM_URL = os.environ.get("OSRM_URL") or "https://router.project-osrm.org/route/v1/driving"
 OPEN_METEO_URL = os.environ.get("OPEN_METEO_URL") or "https://api.open-meteo.com/v1/forecast"
+OPEN_METEO_GEOCODING_URL = (
+    os.environ.get("OPEN_METEO_GEOCODING_URL") or "https://geocoding-api.open-meteo.com/v1/search"
+)
 PHOTON_URL = os.environ.get("PHOTON_URL") or "https://photon.komoot.io/api/"
 
 LOGGING = {
